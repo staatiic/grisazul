@@ -1,0 +1,94 @@
+@model grisazul.Models.ViewModels.UsuarioAdminFormViewModel
+@{
+    ViewData["Title"] = "Editar usuario";
+    var roles = new[] { "Administrador", "Cliente" };
+    var rolesSelect = new SelectList(roles, Model.Rol);
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-6 col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h4 mb-0 text-[#c86a8e]">Editar usuario</h1>
+                        <small class="text-muted">Actualiza la información y los permisos.</small>
+                    </div>
+                    <a asp-action="Index" class="btn btn-link text-decoration-none">Volver</a>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post" novalidate>
+                        <input type="hidden" asp-for="IdUsuario" />
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Nombre" class="form-label fw-semibold"></label>
+                                <input asp-for="Nombre" class="form-control" />
+                                <span asp-validation-for="Nombre" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Apellido" class="form-label fw-semibold"></label>
+                                <input asp-for="Apellido" class="form-control" />
+                                <span asp-validation-for="Apellido" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <label asp-for="Correo" class="form-label fw-semibold"></label>
+                                <input asp-for="Correo" class="form-control" />
+                                <span asp-validation-for="Correo" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Telefono" class="form-label fw-semibold"></label>
+                                <input asp-for="Telefono" class="form-control" />
+                                <span asp-validation-for="Telefono" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <label asp-for="Rol" class="form-label fw-semibold"></label>
+                                <select asp-for="Rol" asp-items="rolesSelect" class="form-select"></select>
+                                <span asp-validation-for="Rol" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input" asp-for="Estado" />
+                                    <label class="form-check-label" asp-for="Estado"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-light border mt-4">
+                            <h2 class="h6 mb-2">Restablecer contraseña</h2>
+                            <p class="text-muted small mb-3">Si no deseas cambiar la contraseña, deja los campos vacíos.</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Password" class="form-label fw-semibold"></label>
+                                    <input asp-for="Password" class="form-control" />
+                                    <span asp-validation-for="Password" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="ConfirmPassword" class="form-label fw-semibold"></label>
+                                    <input asp-for="ConfirmPassword" class="form-control" />
+                                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

@@ -1,0 +1,101 @@
+﻿@model grisazul.Models.Producto
+@{
+    ViewData["Title"] = "Nuevo producto";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-7 col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h4 mb-0 text-[#c86a8e]">Crear producto</h1>
+                        <small class="text-muted">Completa la información para publicar un nuevo artículo.</small>
+                    </div>
+                    <a asp-action="Index" class="btn btn-link text-decoration-none">Volver</a>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post" novalidate>
+                        <div class="mb-3">
+                            <label asp-for="Nombre" class="form-label fw-semibold"></label>
+                            <input asp-for="Nombre" class="form-control" />
+                            <span asp-validation-for="Nombre" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="IdCategoria" class="form-label fw-semibold">Categoría</label>
+                                <select asp-for="IdCategoria" asp-items="ViewBag.Categorias" class="form-select">
+                                    <option value="">Selecciona una categoría</option>
+                                </select>
+                                <span asp-validation-for="IdCategoria" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Precio" class="form-label fw-semibold"></label>
+                                <input asp-for="Precio" class="form-control" />
+                                <span asp-validation-for="Precio" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Stock" class="form-label fw-semibold"></label>
+                                <input asp-for="Stock" type="number" min="0" class="form-control" />
+                                <span asp-validation-for="Stock" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ImagenUrl" class="form-label fw-semibold">Imagen</label>
+                                <div class="input-group">
+                                    <select asp-for="ImagenUrl" class="form-select" id="imagenSelect">
+                                        <option value="">Selecciona una imagen</option>
+                                        <option value="/images/productos/img2.png">Bouquet 1</option>
+                                    </select>
+                                    <button type="button" class="btn btn-outline-secondary" id="limpiarImagen">Limpiar</button>
+                                </div>
+                                <span asp-validation-for="ImagenUrl" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label asp-for="Descripcion" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Descripcion" rows="4" class="form-control" placeholder="Describe el producto, materiales, medidas..."></textarea>
+                            <span asp-validation-for="Descripcion" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mt-4 d-flex align-items-center gap-3">
+                            <div class="rounded border bg-light p-2 d-inline-flex">
+                                <img id="previewImg" src="" alt="Previsualización" class="rounded" style="width: 96px; height: 96px; object-fit: cover;" />
+                            </div>
+                            <small class="text-muted">Selecciona una imagen para previsualizarla.</small>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">Guardar producto</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const select = document.getElementById('imagenSelect');
+            const limpiar = document.getElementById('limpiarImagen');
+            const preview = document.getElementById('previewImg');
+
+            function actualizarPreview() {
+                preview.src = select.value || '';
+            }
+
+            select.addEventListener('change', actualizarPreview);
+            limpiar.addEventListener('click', function () {
+                select.value = '';
+                actualizarPreview();
+            });
+
+            actualizarPreview();
+        })();
+    </script>
+}

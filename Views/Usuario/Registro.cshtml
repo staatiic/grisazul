@@ -1,0 +1,96 @@
+﻿@model grisazul.Models.Usuario
+
+@{
+    ViewData["Title"] = "Registro";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fde4ed 0%, #fbd0df 100%);
+            color: #4a4a4a;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .panel {
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(243, 169, 194, 0.35);
+        }
+
+        .boton-rosa {
+            background-color: #f3a9c2;
+        }
+
+        .boton-rosa:hover {
+            background-color: #c86a8e;
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex items-center justify-center p-6">
+        <div class="bg-white/90 panel rounded-3xl overflow-hidden flex flex-col md:flex-row max-w-4xl w-full shadow-xl">
+            <!-- Imagen izquierda -->
+            <div class="md:w-1/2 flex items-center justify-center p-6">
+                <img src="~/images/productos/img2.png" alt="Registro" class="rounded-2xl object-cover w-full h-full shadow-md">
+            </div>
+
+            <!-- Línea divisoria -->
+            <div class="hidden md:block border-l border-pink-200/70"></div>
+
+            <!-- Formulario registro derecha -->
+            <div class="md:w-1/2 p-8 flex flex-col justify-center">
+                <!-- Mensaje arriba -->
+                <h1 class="text-4xl font-bold mb-4 text-[#c86a8e] text-center">Vainilla y Canela</h1>
+                <p class="text-[#c86a8e] mb-8 text-center">Crea tu perfil para recibir nuestras flores favoritas</p>
+
+                <div class="border border-pink-200 p-6 rounded-2xl shadow-sm bg-white/70">
+                    @if (TempData["Mensaje"] != null)
+                    {
+                        <div class="bg-rose-100 text-rose-700 p-3 rounded mb-4 text-center">@TempData["Mensaje"]</div>
+                    }
+
+                    <form asp-action="Registro" method="post" class="space-y-4">
+                        <div asp-validation-summary="ModelOnly" class="text-red-600 text-sm"></div>
+                        <input asp-for="Nombre" placeholder="Nombre" class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f3a9c2]" />
+                        <span asp-validation-for="Nombre" class="text-red-600 text-sm"></span>
+
+                        <input asp-for="Apellido" placeholder="Apellido" class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f3a9c2]" />
+                        <span asp-validation-for="Apellido" class="text-red-600 text-sm"></span>
+
+                        <input asp-for="Correo" placeholder="Correo" class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f3a9c2]" />
+                        <span asp-validation-for="Correo" class="text-red-600 text-sm"></span>
+
+                        <input asp-for="Contraseña" type="password" placeholder="Contraseña" class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f3a9c2]" />
+                        <span asp-validation-for="Contraseña" class="text-red-600 text-sm"></span>
+
+                        <input asp-for="Telefono" placeholder="Teléfono" class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f3a9c2]" />
+                        <span asp-validation-for="Telefono" class="text-red-600 text-sm"></span>
+
+                        <button type="submit" class="w-full boton-rosa text-white font-semibold py-3 rounded-full">Crear cuenta</button>
+                    </form>
+
+                    <p class="mt-4 text-center text-[#c86a8e]">
+                        ¿Ya tienes cuenta?
+                        <a asp-controller="Usuario" asp-action="Login" class="text-[#f3a9c2] font-semibold hover:underline">Inicia sesión aquí</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+</body>
+</html>

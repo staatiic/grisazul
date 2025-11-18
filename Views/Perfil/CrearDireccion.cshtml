@@ -1,0 +1,32 @@
+@model grisazul.Models.ViewModels.DireccionFormViewModel
+
+@{
+    ViewData["Title"] = "Nueva dirección";
+}
+
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h1 class="h4 mb-0">Agregar dirección</h1>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CrearDireccion" method="post">
+                        <partial name="_DireccionForm" model="Model" />
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">Guardar dirección</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
+

@@ -1,0 +1,116 @@
+﻿@model grisazul.Models.Carrito
+@{
+    ViewData["Title"] = "Tu carrito";
+    var esAdmin = ViewBag.EsAdmin as bool? ?? false;
+    var total = Model?.Items?.Sum(i => i.Cantidad * i.PrecioUnitarioAlMomento) ?? 0m;
+}
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="bg-gray-100/40 min-h-screen py-12 px-6">
+    <div class="max-w-5xl mx-auto">
+        @if (esAdmin)
+        {
+            <div class="bg-white rounded-3xl shadow-lg p-8 border border-rose-100 text-center">
+                <h1 class="text-3xl font-bold text-[#c86a8e] mb-3">Carrito no disponible</h1>
+                <p class="text-gray-600 mb-4">Los administradores gestionan pedidos desde el panel. Consulta el listado de pedidos para revisar y actualizar estados.</p>
+                <a asp-controller="Pedido" asp-action="Index"
+                   class="inline-flex items-center px-4 py-2 rounded-full border border-[#f3a9c2] text-[#c86a8e] hover:bg-[#f3a9c2] hover:text-white transition">
+                    Ir a pedidos
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="max-w-5xl mx-auto mb-8 flex items-center justify-between">
+                <div>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-[#c86a8e]">Tu carrito</h1>
+                    <p class="text-gray-600 mt-2">Revisa los productos antes de finalizar tu pedido.</p>
+                </div>
+                <a asp-controller="Producto" asp-action="Index"
+                   class="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold border border-[#f3a9c2] text-[#c86a8e] hover:bg-[#f3a9c2] hover:text-white transition">
+                    ← Seguir comprando
+                </a>
+            </div>
+
+            @if (ViewBag.Mensaje != null)
+            {
+                <div class="max-w-5xl mx-auto mb-6 bg-green-100 text-green-800 px-4 py-3 rounded-xl">
+                    @ViewBag.Mensaje
+                </div>
+            }
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="max-w-5xl mx-auto mb-6 bg-red-100 text-red-700 px-4 py-3 rounded-xl">
+                    @ViewBag.Error
+                </div>
+            }
+
+            @if (Model == null || !Model.Items.Any())
+            {
+                <div class="max-w-4xl mx-auto text-center text-gray-400 text-xl bg-white rounded-3xl py-16 shadow-inner border border-dashed border-gray-200">
+                    Tu carrito está vacío. Agrega tus flores favoritas.
+                </div>
+            }
+            else
+            {
+                <div class="max-w-5xl mx-auto space-y-6">
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="bg-white p-6 rounded-3xl shadow-lg border border-rose-100 hover:shadow-xl transition">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                                <div class="flex items-center gap-4">
+                                    <img src="@(!string.IsNullOrEmpty(item.Producto?.ImagenUrl) ? item.Producto.ImagenUrl : "/images/productos/default.png")"
+                                         alt="@item.Producto?.Nombre"
+                                         class="w-24 h-24 rounded-xl object-cover border border-gray-100" />
+                                    <div>
+                                        <h2 class="text-xl font-semibold text-gray-800">@item.Producto?.Nombre</h2>
+                                        <p class="text-gray-500 text-sm">@item.Producto?.Descripcion</p>
+                                        <p class="text-[#c86a8e] font-semibold mt-2">$@item.PrecioUnitarioAlMomento</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-6">
+                                    <div class="flex items-center bg-gray-100 rounded-full">
+                                        <form asp-action="Disminuir" method="post" class="flex">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.IdProducto" />
+                                            <button type="submit" class="px-3 py-2 text-lg font-semibold text-gray-600 hover:text-[#c86a8e] transition">−</button>
+                                        </form>
+                                        <span class="px-4 font-semibold text-gray-700">@item.Cantidad</span>
+                                        <form asp-action="Incrementar" method="post" class="flex">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.IdProducto" />
+                                            <button type="submit" class="px-3 py-2 text-lg font-semibold text-gray-600 hover:text-[#c86a8e] transition">+</button>
+                                        </form>
+                                    </div>
+
+                                    <div class="text-right">
+                                        <p class="text-sm text-gray-500">Subtotal</p>
+                                        <p class="text-xl font-bold text-[#c86a8e]">$@(item.Cantidad * item.PrecioUnitarioAlMomento)</p>
+                                    </div>
+
+                                    <form asp-action="Eliminar" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@item.IdProducto" />
+                                        <button type="submit" class="text-sm text-red-500 hover:text-red-600 font-semibold">
+                                            Quitar
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="bg-white p-6 rounded-3xl shadow-lg border border-rose-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <h2 class="text-2xl font-bold text-gray-800">Total: <span class="text-[#c86a8e]">$@total</span></h2>
+                        <a asp-controller="Pedido" asp-action="Confirmar"
+                           class="text-center bg-[#f3a9c2] text-white px-6 py-3 rounded-full text-lg font-semibold hover:bg-[#c86a8e] transition">
+                            Finalizar pedido
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

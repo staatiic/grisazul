@@ -1,0 +1,77 @@
+@model grisazul.Models.ViewModels.DireccionFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="mb-3">
+            <label asp-for="Calle" class="form-label"></label>
+            <input asp-for="Calle" class="form-control" />
+            <span asp-validation-for="Calle" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="mb-3">
+            <label asp-for="Numero" class="form-label"></label>
+            <input asp-for="Numero" class="form-control" />
+            <span asp-validation-for="Numero" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Colonia" class="form-label"></label>
+    <input asp-for="Colonia" class="form-control" />
+    <span asp-validation-for="Colonia" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="mb-3">
+            <label asp-for="Ciudad" class="form-label"></label>
+            <input asp-for="Ciudad" class="form-control" />
+            <span asp-validation-for="Ciudad" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="mb-3">
+            <label asp-for="Estado" class="form-label"></label>
+            <input asp-for="Estado" class="form-control" />
+            <span asp-validation-for="Estado" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="mb-3">
+            <label asp-for="Pais" class="form-label"></label>
+            <input asp-for="Pais" class="form-control" />
+            <span asp-validation-for="Pais" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="mb-3">
+            <label asp-for="CodigoPostal" class="form-label"></label>
+            <input asp-for="CodigoPostal" class="form-control" />
+            <span asp-validation-for="CodigoPostal" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="mb-3">
+            <label asp-for="TipoDireccion" class="form-label"></label>
+            <select asp-for="TipoDireccion" class="form-select">
+                <option value="envio">Envío</option>
+                <option value="facturacion">Facturación</option>
+                <option value="principal">Principal</option>
+            </select>
+            <span asp-validation-for="TipoDireccion" class="text-danger"></span>
+        </div>
+    </div>
+</div>
+
+<div class="form-check mb-3">
+    <input asp-for="EsDefault" class="form-check-input" />
+    <label asp-for="EsDefault" class="form-check-label"></label>
+</div>
+

@@ -1,0 +1,142 @@
+@using System
+@using System.Linq
+@model IEnumerable<grisazul.Models.Pedido>
+@{
+    var esAdmin = ViewBag.EsAdmin as bool? ?? false;
+    var estadosPedido = ViewBag.EstadosPedido as string[] ?? Array.Empty<string>();
+    var estadosPago = ViewBag.EstadosPago as string[] ?? Array.Empty<string>();
+    ViewData["Title"] = esAdmin ? "Pedidos (admin)" : "Mis pedidos";
+}
+
+<div class="container py-5">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-3 mb-4">
+        <div>
+            <h1 class="h3 text-[#c86a8e] mb-1">@(esAdmin ? "Pedidos" : "Mis pedidos")</h1>
+            <p class="text-muted mb-0">@(esAdmin ? "Administra el estado de cada pedido." : "Consulta el estado de tus compras.")</p>
+        </div>
+        @if (!esAdmin)
+        {
+            <a asp-controller="Producto" asp-action="Index" class="btn btn-primary">Seguir comprando</a>
+        }
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Mensaje"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+                <p class="text-muted mb-0">@(esAdmin ? "Aún no hay pedidos registrados." : "Todavía no realizas compras.")</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Fecha</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Método</th>
+                                @if (esAdmin)
+                                {
+                                    <th>Pago</th>
+                                    <th>Cliente</th>
+                                    <th class="text-end">Acciones</th>
+                                }
+                                else
+                                {
+                                    <th class="text-end">Acciones</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var pedido in Model)
+                            {
+                                var pago = pedido.Pagos.OrderByDescending(p => p.FechaPago).FirstOrDefault();
+                                <tr>
+                                    <td>#@pedido.IdPedido</td>
+                                    <td>@pedido.Fecha.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@pedido.Total.ToString("C")</td>
+                                    <td>
+                                        <span class="badge bg-secondary text-capitalize">@pedido.Estado</span>
+                                    </td>
+                                    <td>@pedido.MetodoPago?.Nombre ?? "Sin método"</td>
+                                    @if (esAdmin)
+                                    {
+                                        <td>
+                                            <span class="badge bg-light text-dark text-capitalize">@pago?.EstadoPago ?? "pendiente"</span>
+                                        </td>
+                                        <td>@pedido.Usuario?.Nombre @pedido.Usuario?.Apellido</td>
+                                        <td class="text-end">
+                                            <div class="d-inline-flex gap-2">
+                                                <a asp-action="Detalles" asp-route-id="@pedido.IdPedido" class="btn btn-sm btn-outline-secondary">Ver</a>
+                                                @{ 
+                                                    var telefonoRaw = pedido.Usuario?.Telefono ?? string.Empty;
+                                                    var telefonoDigits = new string(telefonoRaw.Where(char.IsDigit).ToArray());
+                                                    string? whatsappUrl = null;
+                                                    if (!string.IsNullOrEmpty(telefonoDigits))
+                                                    {
+                                                        var mensaje = Uri.EscapeDataString($"Hola {pedido.Usuario?.Nombre}, tu pedido #{pedido.IdPedido} está {pedido.Estado}.");
+                                                        whatsappUrl = $"https://wa.me/{telefonoDigits}?text={mensaje}";
+                                                    }
+                                                }
+                                                @if (!string.IsNullOrEmpty(whatsappUrl))
+                                                {
+                                                    <a href="@whatsappUrl" target="_blank" class="btn btn-sm btn-outline-success">WhatsApp</a>
+                                                }
+                                                <form asp-action="ActualizarEstado" method="post" class="d-flex gap-2">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@pedido.IdPedido" />
+                                                    <select name="estado" class="form-select form-select-sm">
+                                                        @foreach (var estado in estadosPedido)
+                                                        {
+                                                            <option value="@estado" selected="@(estado == pedido.Estado ? "selected" : null)">@estado</option>
+                                                        }
+                                                    </select>
+                                                    <select name="estadoPago" class="form-select form-select-sm">
+                                                        <option value="">-- Pago --</option>
+                                                        @foreach (var estado in estadosPago)
+                                                        {
+                                                            <option value="@estado" selected="@(pago != null && estado == pago.EstadoPago ? "selected" : null)">@estado</option>
+                                                        }
+                                                    </select>
+                                                    <button type="submit" class="btn btn-sm btn-primary">Actualizar</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                        <td class="text-end">
+                                            <a asp-action="Detalles" asp-route-id="@pedido.IdPedido" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

@@ -1,0 +1,25 @@
+@model grisazul.Models.MetodoPago
+@{
+    ViewData["Title"] = "Eliminar método de pago";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h1 class="h4 mb-0 text-danger">¿Eliminar método?</h1>
+                </div>
+                <div class="card-body">
+                    <p class="mb-3">Estás a punto de eliminar el método <strong>@Model.Nombre</strong>.</p>
+                    <p class="text-muted">Verifica que no existan pedidos pendientes que requieran este método.</p>
+                    <form asp-action="Delete" method="post" class="d-flex justify-content-end gap-2 mt-4">
+                        <input type="hidden" asp-for="IdMetodo" />
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

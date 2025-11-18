@@ -1,0 +1,94 @@
+﻿@using System
+@using System.Linq
+@model grisazul.Models.Pedido
+@{
+    ViewData["Title"] = "Detalles del Pedido";
+    var rolActual = Context.Session.GetString("UsuarioRol");
+    var esAdmin = string.Equals(rolActual, "Administrador", System.StringComparison.OrdinalIgnoreCase);
+    var pago = Model.Pagos.OrderByDescending(p => p.FechaPago).FirstOrDefault();
+    var telefonoRaw = Model.Usuario?.Telefono ?? string.Empty;
+    var telefonoDigits = new string(telefonoRaw.Where(char.IsDigit).ToArray());
+    string? whatsappUrl = null;
+    if (!string.IsNullOrEmpty(telefonoDigits))
+    {
+        var mensaje = Uri.EscapeDataString($"Hola {Model.Usuario?.Nombre}, tu pedido #{Model.IdPedido} está {Model.Estado}.");
+        whatsappUrl = $"https://wa.me/{telefonoDigits}?text={mensaje}";
+    }
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h1 class="h4 mb-0 text-[#c86a8e]">Pedido #@Model.IdPedido</h1>
+                    <div class="d-flex gap-2">
+                        @if (esAdmin && !string.IsNullOrEmpty(whatsappUrl))
+                        {
+                            <a href="@whatsappUrl" target="_blank" class="btn btn-sm btn-outline-success">WhatsApp</a>
+                        }
+                        <a asp-action="Index" class="btn btn-link text-decoration-none">Volver</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3 text-muted">Estado de pago</dt>
+                        <dd class="col-sm-9 text-capitalize">@pago?.EstadoPago ?? "pendiente"</dd>
+
+                        <dt class="col-sm-3 text-muted">Cliente</dt>
+                        <dd class="col-sm-9">@Model.Usuario?.Nombre @Model.Usuario?.Apellido</dd>
+
+                        <dt class="col-sm-3 text-muted">Fecha</dt>
+                        <dd class="col-sm-9">@Model.Fecha.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+
+                        <dt class="col-sm-3 text-muted">Estado</dt>
+                        <dd class="col-sm-9 text-capitalize">@Model.Estado</dd>
+
+                        <dt class="col-sm-3 text-muted">Total</dt>
+                        <dd class="col-sm-9">@Model.Total.ToString("C")</dd>
+
+                        <dt class="col-sm-3 text-muted">Método de pago</dt>
+                        <dd class="col-sm-9">@Model.MetodoPago?.Nombre ?? "Sin método"</dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-white text-center">
+                    @if (esAdmin)
+                    {
+                        <a asp-action="Index" class="btn btn-outline-primary">Volver a pedidos</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Producto" asp-action="Index" class="btn btn-outline-primary">Seguir comprando</a>
+                    }
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h2 class="h5 mb-0">Productos</h2>
+                </div>
+                <div class="card-body">
+                    @if (Model.Detalles.Any())
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var d in Model.Detalles)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="fw-semibold">@d.Producto?.Nombre</div>
+                                        <small class="text-muted">Cantidad: @d.Cantidad</small>
+                                    </div>
+                                    <span>@d.Subtotal.ToString("C")</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Sin productos registrados.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

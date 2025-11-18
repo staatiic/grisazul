@@ -1,0 +1,99 @@
+﻿@using System
+@model IEnumerable<grisazul.Models.Producto>
+@{
+    ViewData["Title"] = "Productos | Vainilla y Canela";
+}
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+@{
+    var usuarioRol = Context.Session.GetString("UsuarioRol");
+    var esAdmin = string.Equals(usuarioRol, "Administrador", System.StringComparison.OrdinalIgnoreCase);
+    var estaLogueado = Context.Session.GetInt32("UsuarioId") != null;
+}
+
+<div class="bg-gray-100/40 min-h-screen py-12 px-6">
+    <div class="max-w-7xl mx-auto mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <h1 class="text-5xl font-extrabold text-[#c86a8e]">Nuestros productos</h1>
+        @if (esAdmin)
+        {
+            <div class="flex flex-wrap gap-3">
+                <a asp-controller="Producto" asp-action="Create"
+                   class="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold border border-[#f3a9c2] text-[#c86a8e] hover:bg-[#f3a9c2] hover:text-white transition">
+                    Nuevo producto
+                </a>
+                <a asp-controller="Categoria" asp-action="Index"
+                   class="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold border border-[#f3a9c2] text-[#c86a8e] hover:bg-[#f3a9c2] hover:text-white transition">
+                    Categorías
+                </a>
+            </div>
+        }
+    </div>
+
+    @if (!estaLogueado)
+    {
+        <div class="max-w-7xl mx-auto mb-6">
+            <div class="border border-rose-200 bg-rose-50 rounded-3xl px-6 py-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                <div>
+                    <h2 class="h5 mb-1 text-[#c86a8e]">¿Ya tienes cuenta?</h2>
+                    <p class="mb-0 text-muted">Inicia sesión para ver tu historial de pedidos y confirmar entregas más rápido.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-controller="Usuario" asp-action="Login" class="btn btn-outline-primary">Iniciar sesión</a>
+                    <a asp-controller="Usuario" asp-action="Registro" class="btn btn-primary">Crear cuenta</a>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        @foreach (var item in Model)
+        {
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-rose-100 flex flex-col hover:shadow-xl transition">
+                <img src="@(!string.IsNullOrEmpty(item.ImagenUrl) ? item.ImagenUrl : "/images/productos/default.png")"
+                     alt="@item.Nombre"
+                     class="h-44 w-full object-cover" />
+
+                <div class="p-5 flex flex-col gap-4 flex-1">
+                    <div class="space-y-2">
+                        <h2 class="text-xl font-semibold text-[#c86a8e] leading-snug">@item.Nombre</h2>
+                        <p class="text-sm text-gray-500">@item.Categoria?.Nombre</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-lg font-bold text-[#c86a8e]">$@item.Precio</span>
+                            <span class="badge rounded-pill bg-light text-secondary border">Stock: @item.Stock</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto d-flex flex-column gap-2">
+                        <a href="@Url.Action("Details", "Producto", new { id = item.IdProducto })"
+                           class="text-[#c86a8e] font-medium hover:underline text-sm">Ver detalles</a>
+                        @if (!esAdmin)
+                        {
+                            <form asp-controller="Carrito" asp-action="Agregar" method="post" class="w-100">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.IdProducto" />
+                                <button type="submit"
+                                        class="w-100 bg-[#f3a9c2] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[#c86a8e] transition">
+                                    Agregar al carrito
+                                </button>
+                            </form>
+                        }
+                        @if (esAdmin)
+                        {
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@item.IdProducto"
+                                   class="btn btn-outline-primary btn-sm flex-grow-1">Editar</a>
+                                <a asp-action="Delete" asp-route-id="@item.IdProducto"
+                                   class="btn btn-outline-danger btn-sm flex-grow-1">Eliminar</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

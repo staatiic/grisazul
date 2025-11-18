@@ -1,0 +1,33 @@
+@model grisazul.Models.Usuario
+@{
+    ViewData["Title"] = "Eliminar usuario";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h1 class="h4 mb-0 text-danger">¿Eliminar usuario?</h1>
+                </div>
+                <div class="card-body">
+                    <p>Estás a punto de eliminar al usuario <strong>@Model.Nombre @Model.Apellido</strong> (<span class="text-muted">@Model.Correo</span>).</p>
+                    <p class="text-muted">Esta acción no se puede deshacer. El usuario perderá acceso inmediato.</p>
+
+                    <ul class="list-unstyled mt-3 mb-4">
+                        <li><strong>Rol:</strong> @Model.Rol</li>
+                        <li><strong>Estado:</strong> @(Model.Estado ? "Activo" : "Inactivo")</li>
+                        <li><strong>Teléfono:</strong> @(string.IsNullOrWhiteSpace(Model.Telefono) ? "—" : Model.Telefono)</li>
+                    </ul>
+
+                    <form asp-action="Delete" asp-route-id="@Model.Id_Usuario" method="post" class="d-flex justify-content-end gap-2">
+                        <input type="hidden" asp-for="Id_Usuario" />
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-danger">Eliminar usuario</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

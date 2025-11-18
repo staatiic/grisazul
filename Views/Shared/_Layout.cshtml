@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - grisazul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" integrity="sha384-QmVQEGD6MPummSvi2DvN2avu5JiYoJ2C03hHzfdd8Lb1FL7rsndpBHV5N1X7841m" crossorigin="anonymous">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/grisazul.styles.css" asp-append-version="true" />
+    <style>
+        :root {
+            --rosa-claro: #fde4ed;
+            --rosa-medio: #f3a9c2;
+            --rosa-oscuro: #c86a8e;
+            --texto-principal: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--rosa-claro);
+            color: var(--texto-principal);
+        }
+
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a, .nav-link, .dropdown-item {
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .navbar-light {
+            background-color: #fff0f7 !important;
+            border-bottom: 1px solid rgba(200, 106, 142, 0.15);
+        }
+
+        .btn-primary,
+        .navbar .btn.btn-primary {
+            background-color: var(--rosa-medio);
+            border-color: var(--rosa-medio);
+        }
+
+        .btn-primary:hover,
+        .navbar .btn.btn-primary:hover {
+            background-color: var(--rosa-oscuro);
+            border-color: var(--rosa-oscuro);
+        }
+
+        .badge.bg-secondary {
+            background-color: var(--rosa-medio) !important;
+        }
+
+        .dropdown-menu {
+            border-radius: 1rem;
+            border: 1px solid rgba(200, 106, 142, 0.12);
+        }
+
+        footer {
+            background-color: rgba(255, 240, 247, 0.85);
+        }
+    </style>
+</head>
+@{
+    var usuarioId = Context.Session.GetInt32("UsuarioId");
+    var usuarioNombre = Context.Session.GetString("UsuarioNombre");
+    var usuarioRol = Context.Session.GetString("UsuarioRol");
+}
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" asp-controller="Producto" asp-action="Index">Vainilla y Canela</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Producto" asp-action="Index">Productos</a>
+                        </li>
+                        @if (usuarioId != null && usuarioRol != "Administrador")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Carrito" asp-action="Index">Carrito</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Pedido" asp-action="Index">Mis pedidos</a>
+                            </li>
+                        }
+                        @if (usuarioId != null && usuarioRol == "Administrador")
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownAdmin" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Administrar
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="navbarDropdownAdmin">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Producto" asp-action="Index">Gestionar productos</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Producto" asp-action="Create">Nuevo producto</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Categoria" asp-action="Index">Categorías</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="MetodoPago" asp-action="Index">Métodos de pago</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="AdminUsuarios" asp-action="Index">Usuarios</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav ms-auto">
+                        @if (usuarioId != null)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownPerfil" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle me-1"></i>@usuarioNombre
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownPerfil">
+                                    <li>
+                                        <span class="dropdown-item-text text-muted small">Rol: @usuarioRol</span>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item" asp-controller="Perfil" asp-action="Index">Mi perfil</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item text-danger" asp-controller="Usuario" asp-action="Logout">Cerrar sesión</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Usuario" asp-action="Login">Iniciar sesión</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-primary ms-lg-2" asp-controller="Usuario" asp-action="Registro">Crear cuenta</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="flex-grow-1">
+        @if (TempData["Error"] != null)
+        {
+            <div class="container mt-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="border-top text-muted py-3 mt-auto">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span>&copy; @DateTime.Now.Year - Vainilla y Canela</span>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

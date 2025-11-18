@@ -1,0 +1,29 @@
+﻿@model grisazul.Models.Producto
+@{
+    ViewData["Title"] = "Detalles del Producto";
+}
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<div class="bg-gray-100/40 min-h-screen flex justify-center items-center p-10">
+    <div class="bg-white shadow-2xl rounded-3xl p-8 max-w-lg border border-rose-100">
+        <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="rounded-xl mb-6 w-full h-60 object-cover">
+        <h1 class="text-3xl font-bold text-[#c86a8e] mb-2">@Model.Nombre</h1>
+        <p class="text-gray-600 mb-4">@Model.Descripcion</p>
+        <p class="text-[#c86a8e] font-semibold">Categoría: <span class="text-gray-800">@Model.Categoria?.Nombre</span></p>
+        <p class="text-[#c86a8e] font-semibold mb-4">Precio: <span class="text-gray-800">$@Model.Precio</span></p>
+
+        <form asp-controller="Carrito" asp-action="Agregar" method="post" class="inline-block">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.IdProducto" />
+            <button type="submit" class="bg-[#f3a9c2] text-white px-4 py-2 rounded-full hover:bg-[#c86a8e] transition">
+                Agregar al carrito
+            </button>
+        </form>
+        <a href="@Url.Action("Index")"
+           class="ml-4 text-[#c86a8e] hover:underline">Volver</a>
+    </div>
+</div>
