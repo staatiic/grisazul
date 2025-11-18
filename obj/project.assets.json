@@ -3580,11 +3580,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/dianaovalle/Projects/grisazul/grisazul/grisazul.csproj",
+      "projectUniqueName": "/Users/dianaovalle/Desktop/grisazul/grisazul.csproj",
       "projectName": "grisazul",
-      "projectPath": "/Users/dianaovalle/Projects/grisazul/grisazul/grisazul.csproj",
+      "projectPath": "/Users/dianaovalle/Desktop/grisazul/grisazul.csproj",
       "packagesPath": "/Users/dianaovalle/.nuget/packages/",
-      "outputPath": "/Users/dianaovalle/Projects/grisazul/grisazul/obj/",
+      "outputPath": "/Users/dianaovalle/Desktop/grisazul/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/dianaovalle/.nuget/NuGet/NuGet.Config"

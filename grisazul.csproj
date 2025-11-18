@@ -41,4 +41,7 @@
     <Content Remove="wwwroot\images\" />
     <Content Remove="wwwroot\images\productos\" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="grisazul.Tests\**\*.cs" />
+  </ItemGroup>
 </Project>

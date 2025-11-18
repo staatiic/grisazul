@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "QtjrTGR0tCzVN7Bm3uKHe/j/hWWIfD7wxUfkPoE4K3Sq76mDeHCSKyD4p/Ocoqkzs3nEo7nMXVlj+9UGGleSXg==",
+  "dgSpecHash": "MoJyctunNKnlqg9aWIqDvAGNVTVk9vRndPr6ywnOCf9HMek6wieeCpfOfALykG1tY02rgUMVhhaHmGYnLznWVA==",
   "success": true,
-  "projectFilePath": "/Users/dianaovalle/Projects/grisazul/grisazul/grisazul.csproj",
+  "projectFilePath": "/Users/dianaovalle/Desktop/grisazul/grisazul.csproj",
   "expectedPackageFiles": [
     "/Users/dianaovalle/.nuget/packages/azure.core/1.24.0/azure.core.1.24.0.nupkg.sha512",
     "/Users/dianaovalle/.nuget/packages/azure.identity/1.6.0/azure.identity.1.6.0.nupkg.sha512",
