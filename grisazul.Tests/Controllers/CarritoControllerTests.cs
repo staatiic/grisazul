@@ -188,6 +188,18 @@ public class CarritoControllerTests
 
         Assert.That(carritoDb.Items.Count, Is.EqualTo(0));
     }
+
+    [Test]
+    public async Task Index_ClienteVeBanderaEsAdminEnFalse()
+    {
+        var controller = TestInfrastructure.CreateCarritoController(_context, usuarioId: 1, rol: "Cliente");
+
+        var result = await controller.Index();
+
+        var view = result as ViewResult;
+        Assert.That(view, Is.Not.Null);
+        Assert.That(controller.ViewBag.EsAdmin, Is.False);
+    }
 }
 
 

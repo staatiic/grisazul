@@ -66,6 +66,18 @@ public class UsuarioControllerNegativeTests
     }
 
     [Test]
+    public async Task Login_CorreoValidoContraseñaVacia_MarcaCamposIncompletos()
+    {
+        var controller = CreateController(_context);
+
+        var result = await controller.Login(new Usuario { Correo = "cliente@galletas.com", Contraseña = "" });
+
+        var view = result as ViewResult;
+        Assert.That(view, Is.Not.Null);
+        Assert.That(controller.TempData["Mensaje"], Is.EqualTo("Por favor, completa todos los campos"));
+    }
+
+    [Test]
     public async Task Login_UsuarioInactivo_MuestraMensajeError()
     {
         // Usuario existe pero con Estado = false (desactivado)

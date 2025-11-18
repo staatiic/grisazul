@@ -99,6 +99,26 @@ public class PedidoControllerTests
     }
 
     [Test]
+    public async Task Index_AdministradorPuedeVerListaDePedidos()
+    {
+        _context.Pedidos.AddRange(
+            new Pedido { IdUsuario = 1, Fecha = DateTime.UtcNow, Total = 100, Estado = "pendiente", IdMetodo = 1 },
+            new Pedido { IdUsuario = 2, Fecha = DateTime.UtcNow, Total = 200, Estado = "pendiente", IdMetodo = 1 }
+        );
+        await _context.SaveChangesAsync();
+
+        var controller = CreateController(_context, usuarioId: 99, rol: "Administrador");
+
+        var result = await controller.Index();
+
+        var view = result as ViewResult;
+        Assert.That(view, Is.Not.Null);
+        var pedidos = view!.Model as List<Pedido>;
+        Assert.That(pedidos, Is.Not.Null);
+        Assert.That(controller.ViewBag.EsAdmin, Is.True);
+    }
+
+    [Test]
     public void Exito_ColocaIdEnViewBag_YDevuelveVista()
     {
         var controller = CreateController(_context, usuarioId: 1, rol: "Cliente");
