@@ -41,10 +41,10 @@
                         <dd class="col-sm-9">@Model.Total.ToString("C")</dd>
 
                         <dt class="col-sm-3 text-muted">Método de pago</dt>
-                        <dd class="col-sm-9">@Model.MetodoPago?.Nombre ?? "Sin método"</dd>
+                        <dd class="col-sm-9">@(Model.MetodoPago?.Nombre ?? "Sin método")</dd>
 
                         <dt class="col-sm-3 text-muted">Estado de pago</dt>
-                        <dd class="col-sm-9 text-capitalize">@pago?.EstadoPago ?? "pendiente"</dd>
+                        <dd class="col-sm-9 text-capitalize">@(pago?.EstadoPago ?? "pendiente")</dd>
 
                         @if (esAdmin && Model.Usuario != null)
                         {

@@ -16,13 +16,22 @@
         <p class="text-[#c86a8e] font-semibold">Categoría: <span class="text-gray-800">@Model.Categoria?.Nombre</span></p>
         <p class="text-[#c86a8e] font-semibold mb-4">Precio: <span class="text-gray-800">$@Model.Precio</span></p>
 
-        <form asp-controller="Carrito" asp-action="Agregar" method="post" class="inline-block">
-            @Html.AntiForgeryToken()
-            <input type="hidden" name="id" value="@Model.IdProducto" />
-            <button type="submit" class="bg-[#f3a9c2] text-white px-4 py-2 rounded-full hover:bg-[#c86a8e] transition">
-                Agregar al carrito
+        @if (Model.Stock > 0)
+        {
+            <form asp-controller="Carrito" asp-action="Agregar" method="post" class="inline-block">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.IdProducto" />
+                <button type="submit" class="bg-[#f3a9c2] text-white px-4 py-2 rounded-full hover:bg-[#c86a8e] transition">
+                    Agregar al carrito
+                </button>
+            </form>
+        }
+        else
+        {
+            <button type="button" disabled class="bg-gray-300 text-gray-500 px-4 py-2 rounded-full cursor-not-allowed">
+                Sin stock disponible
             </button>
-        </form>
+        }
         <a href="@Url.Action("Index")"
            class="ml-4 text-[#c86a8e] hover:underline">Volver</a>
     </div>

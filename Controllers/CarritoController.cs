@@ -85,7 +85,6 @@ namespace grisazul.Controllers
 
         // Agregar producto al carrito
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Agregar(int id)
         {
             if (EsAdministrador())
@@ -98,7 +97,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Incrementar(int id)
         {
             if (EsAdministrador())
@@ -111,7 +109,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Disminuir(int id)
         {
             if (EsAdministrador())
@@ -124,7 +121,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Eliminar(int id)
         {
             if (EsAdministrador())
@@ -181,8 +177,8 @@ namespace grisazul.Controllers
 
             if (producto.Stock <= 0 && diferencia > 0)
             {
-                TempData["ErrorCarrito"] = "Este producto está agotado en este momento.";
-                return RedirectToAction(nameof(Index));
+                TempData["Error"] = "Este producto está agotado en este momento.";
+                return RedirectToAction("Index", "Producto");
             }
 
             var carrito = await ObtenerOCrearCarritoAsync(usuarioId.Value);

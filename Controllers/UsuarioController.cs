@@ -39,7 +39,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(Usuario usuario)
         {
             if (usuario == null || string.IsNullOrEmpty(usuario.Correo) || string.IsNullOrEmpty(usuario.Contraseña))
@@ -68,7 +67,7 @@ namespace grisazul.Controllers
                     }
                     else
                     {
-                        TempData["Mensaje"] = "Correo o contraseña incorrectos";
+                        TempData["Mensaje"] = "Correo o contrasena incorrectos";
                         return View();
                     }
                 }
@@ -83,7 +82,7 @@ namespace grisazul.Controllers
                     }
                     else
                     {
-                        TempData["Mensaje"] = "Correo o contraseña incorrectos";
+                        TempData["Mensaje"] = "Correo o contrasena incorrectos";
                         return View();
                     }
                 }
@@ -105,7 +104,7 @@ namespace grisazul.Controllers
                 return RedirectToAction("Index", "Perfil");
             }
 
-            TempData["Mensaje"] = "Correo o contraseña incorrectos";
+            TempData["Mensaje"] = "Correo o contrasena incorrectos";
             return View();
         }
 
@@ -117,7 +116,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Registro(Usuario usuario)
         {
             ModelState.Remove(nameof(Usuario.Rol));

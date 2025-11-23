@@ -45,27 +45,28 @@ namespace grisazul.Controllers
             return View();
         }
 
-        // CREAR - POST
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        [RequireRole("Administrador")]
+        //[ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Producto producto)
         {
-            if (ModelState.IsValid)
+            // Validación manual
+            if (producto.Stock < 0)
             {
-                var adminId = HttpContext.Session.GetInt32("UsuarioId");
-                if (adminId.HasValue)
-                {
-                    producto.IdAdmin = adminId.Value;
-                }
-
-                _context.Add(producto);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                ModelState.AddModelError("Stock", "El stock no puede ser negativo.");
             }
-            ViewBag.Categorias = new SelectList(_context.Categorias, "IdCategoria", "Nombre", producto.IdCategoria);
-            return View(producto);
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Categorias = new SelectList(await _context.Categorias.ToListAsync(), "IdCategoria", "Nombre");
+                return View(producto); // 👈 Regresa la vista con los errores incluidos en el HTML
+            }
+
+            _context.Add(producto);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
+
+
 
         // EDITAR - GET
         [RequireRole("Administrador")]
@@ -79,7 +80,6 @@ namespace grisazul.Controllers
 
         // EDITAR - POST
         [HttpPost]
-        [ValidateAntiForgeryToken]
         [RequireRole("Administrador")]
         public async Task<IActionResult> Edit(int id, Producto producto)
         {
@@ -117,7 +117,6 @@ namespace grisazul.Controllers
 
         // ELIMINAR - POST
         [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
         [RequireRole("Administrador")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {

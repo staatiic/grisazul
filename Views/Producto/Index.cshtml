@@ -73,14 +73,24 @@
                            class="text-[#c86a8e] font-medium hover:underline text-sm">Ver detalles</a>
                         @if (!esAdmin)
                         {
-                            <form asp-controller="Carrito" asp-action="Agregar" method="post" class="w-100">
-                                @Html.AntiForgeryToken()
-                                <input type="hidden" name="id" value="@item.IdProducto" />
-                                <button type="submit"
-                                        class="w-100 bg-[#f3a9c2] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[#c86a8e] transition">
-                                    Agregar al carrito
+                            @if (item.Stock > 0)
+                            {
+                                <form asp-controller="Carrito" asp-action="Agregar" method="post" class="w-100">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.IdProducto" />
+                                    <button type="submit"
+                                            class="w-100 bg-[#f3a9c2] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-[#c86a8e] transition">
+                                        Agregar al carrito
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button type="button" disabled
+                                        class="w-100 bg-gray-300 text-gray-500 px-4 py-2 rounded-full text-sm font-semibold cursor-not-allowed">
+                                    Sin stock disponible
                                 </button>
-                            </form>
+                            }
                         }
                         @if (esAdmin)
                         {

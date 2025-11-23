@@ -20,7 +20,7 @@
                         <dd class="col-sm-9">@Model.Descripcion</dd>
 
                         <dt class="col-sm-3 text-muted">Categoría padre</dt>
-                        <dd class="col-sm-9">@Model.CategoriaPadre?.Nombre ?? "Sin categoría padre"</dd>
+                        <dd class="col-sm-9">@(Model.CategoriaPadre?.Nombre ?? "Sin categoria padre")</dd>
                     </dl>
                 </div>
                 <div class="card-footer bg-white d-flex justify-content-end gap-2">
@@ -52,7 +52,7 @@
                                         <tr>
                                             <td>@producto.Nombre</td>
                                             <td>@producto.Precio.ToString("C")</td>
-                                            <td>@producto.Admin?.Nombre ?? "—"</td>
+                                            <td>@(producto.Admin?.Nombre ?? "")</td>
                                             <td class="text-end">
                                                 <a asp-controller="Producto" asp-action="Details" asp-route-id="@producto.IdProducto" class="btn btn-sm btn-outline-secondary">Ver producto</a>
                                             </td>

@@ -42,7 +42,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(MetodoPago metodoPago)
         {
             if (await _context.MetodosPago.AnyAsync(m => m.Nombre == metodoPago.Nombre))
@@ -58,7 +57,7 @@ namespace grisazul.Controllers
             _context.MetodosPago.Add(metodoPago);
             await _context.SaveChangesAsync();
 
-            TempData["Mensaje"] = "Método de pago creado correctamente.";
+            TempData["Mensaje"] = "Metodo de pago creado correctamente.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -75,7 +74,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, MetodoPago metodoPago)
         {
             if (id != metodoPago.IdMetodo)
@@ -96,7 +94,7 @@ namespace grisazul.Controllers
             _context.MetodosPago.Update(metodoPago);
             await _context.SaveChangesAsync();
 
-            TempData["Mensaje"] = "Método de pago actualizado.";
+            TempData["Mensaje"] = "Metodo de pago actualizado.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -113,7 +111,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var metodoPago = await _context.MetodosPago.FindAsync(id);
@@ -132,7 +129,7 @@ namespace grisazul.Controllers
             _context.MetodosPago.Remove(metodoPago);
             await _context.SaveChangesAsync();
 
-            TempData["Mensaje"] = "Método de pago eliminado.";
+            TempData["Mensaje"] = "Metodo de pago eliminado.";
             return RedirectToAction(nameof(Index));
         }
     }

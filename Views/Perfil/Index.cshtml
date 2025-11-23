@@ -52,7 +52,7 @@
                 <div class="card-body">
                     <p class="mb-1"><strong>Nombre:</strong> @Model.Nombre @Model.Apellido</p>
                     <p class="mb-1"><strong>Correo:</strong> @Model.Correo</p>
-                    <p class="mb-1"><strong>Teléfono:</strong> @(string.IsNullOrWhiteSpace(Model.Telefono) ? "—" : Model.Telefono)</p>
+                    <p class="mb-1"><strong>Telefono:</strong> @(string.IsNullOrWhiteSpace(Model.Telefono) ? "" : Model.Telefono)</p>
                     <p class="mb-0"><strong>Rol:</strong> @Model.Rol</p>
                 </div>
             </div>

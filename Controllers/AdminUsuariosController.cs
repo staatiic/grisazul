@@ -53,7 +53,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(UsuarioAdminFormViewModel modelo)
         {
             if (await _context.Usuarios.AnyAsync(u => u.Correo == modelo.Correo))
@@ -109,7 +108,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, UsuarioAdminFormViewModel modelo)
         {
             if (id != modelo.IdUsuario)
@@ -166,7 +164,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var usuario = await _context.Usuarios.FindAsync(id);

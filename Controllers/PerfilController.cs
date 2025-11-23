@@ -165,7 +165,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Editar(PerfilEdicionViewModel modelo)
         {
             var usuarioId = ObtenerUsuarioId();
@@ -216,7 +215,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> CrearDireccion(DireccionFormViewModel modelo)
         {
             var usuarioId = ObtenerUsuarioId();
@@ -260,7 +258,7 @@ namespace grisazul.Controllers
             _context.Direcciones.Add(direccion);
             await _context.SaveChangesAsync();
 
-            TempData["MensajePerfil"] = "Dirección guardada correctamente.";
+            TempData["MensajePerfil"] = "Direccion guardada correctamente.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -303,7 +301,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditarDireccion(int id, DireccionFormViewModel modelo)
         {
             var usuarioId = ObtenerUsuarioId();
@@ -356,12 +353,11 @@ namespace grisazul.Controllers
 
             await _context.SaveChangesAsync();
 
-            TempData["MensajePerfil"] = "Dirección actualizada correctamente.";
+            TempData["MensajePerfil"] = "Direccion actualizada correctamente.";
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> EstablecerDefault(int id)
         {
             var usuarioId = ObtenerUsuarioId();
@@ -379,7 +375,7 @@ namespace grisazul.Controllers
             var direccion = await _context.Direcciones.FirstOrDefaultAsync(d => d.IdDireccion == id && d.IdUsuario == usuarioId.Value);
             if (direccion == null)
             {
-                TempData["ErrorPerfil"] = "La dirección seleccionada no existe.";
+                TempData["ErrorPerfil"] = "La direccion seleccionada no existe.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -388,12 +384,11 @@ namespace grisazul.Controllers
             direccion.EsDefault = true;
             await _context.SaveChangesAsync();
 
-            TempData["MensajePerfil"] = "Dirección marcada como predeterminada.";
+            TempData["MensajePerfil"] = "Direccion marcada como predeterminada.";
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> EliminarDireccion(int id)
         {
             var usuarioId = ObtenerUsuarioId();
@@ -411,14 +406,14 @@ namespace grisazul.Controllers
             var direccion = await _context.Direcciones.FirstOrDefaultAsync(d => d.IdDireccion == id && d.IdUsuario == usuarioId.Value);
             if (direccion == null)
             {
-                TempData["ErrorPerfil"] = "No se encontró la dirección solicitada.";
+                TempData["ErrorPerfil"] = "No se encontro la direccion solicitada.";
                 return RedirectToAction(nameof(Index));
             }
 
             _context.Direcciones.Remove(direccion);
             await _context.SaveChangesAsync();
 
-            TempData["MensajePerfil"] = "Dirección eliminada.";
+            TempData["MensajePerfil"] = "Direccion eliminada.";
             return RedirectToAction(nameof(Index));
         }
 

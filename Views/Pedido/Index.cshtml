@@ -79,11 +79,11 @@
                                     <td>
                                         <span class="badge bg-secondary text-capitalize">@pedido.Estado</span>
                                     </td>
-                                    <td>@pedido.MetodoPago?.Nombre ?? "Sin método"</td>
+                                    <td>@(pedido.MetodoPago?.Nombre ?? "Sin método")</td>
                                     @if (esAdmin)
                                     {
                                         <td>
-                                            <span class="badge bg-light text-dark text-capitalize">@pago?.EstadoPago ?? "pendiente"</span>
+                                            <span class="badge bg-light text-dark text-capitalize">@(pago?.EstadoPago ?? "pendiente")</span>
                                         </td>
                                         <td>@pedido.Usuario?.Nombre @pedido.Usuario?.Apellido</td>
                                         <td class="text-end">

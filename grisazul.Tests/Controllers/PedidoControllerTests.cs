@@ -55,7 +55,6 @@ public class PedidoControllerTests
     [Test]
     public async Task Index_ClienteAutenticado_RegresaVistaConLista()
     {
-        // No hace falta poblar la BD, solo verificar que para un cliente logueado
         // la acción devuelve una vista con una lista de pedidos (aunque esté vacía).
         var controller = CreateController(_context, usuarioId: 1, rol: "Cliente");
 

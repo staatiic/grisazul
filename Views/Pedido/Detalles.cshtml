@@ -33,7 +33,7 @@
                 <div class="card-body">
                     <dl class="row mb-0">
                         <dt class="col-sm-3 text-muted">Estado de pago</dt>
-                        <dd class="col-sm-9 text-capitalize">@pago?.EstadoPago ?? "pendiente"</dd>
+                        <dd class="col-sm-9 text-capitalize">@(pago?.EstadoPago ?? "pendiente")</dd>
 
                         <dt class="col-sm-3 text-muted">Cliente</dt>
                         <dd class="col-sm-9">@Model.Usuario?.Nombre @Model.Usuario?.Apellido</dd>
@@ -48,7 +48,7 @@
                         <dd class="col-sm-9">@Model.Total.ToString("C")</dd>
 
                         <dt class="col-sm-3 text-muted">Método de pago</dt>
-                        <dd class="col-sm-9">@Model.MetodoPago?.Nombre ?? "Sin método"</dd>
+                        <dd class="col-sm-9">@(Model.MetodoPago?.Nombre ?? "Sin método")</dd>
                     </dl>
                 </div>
                 <div class="card-footer bg-white text-center">

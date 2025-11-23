@@ -76,7 +76,7 @@
                                         <span class="badge bg-secondary">Inactivo</span>
                                     }
                                 </td>
-                                <td>@(string.IsNullOrWhiteSpace(usuario.Telefono) ? "—" : usuario.Telefono)</td>
+                                <td>@(string.IsNullOrWhiteSpace(usuario.Telefono) ? "" : usuario.Telefono)</td>
                                 <td class="text-end">
                                     <div class="btn-group" role="group">
                                         <a asp-action="Edit" asp-route-id="@usuario.Id_Usuario" class="btn btn-sm btn-outline-primary">Editar</a>

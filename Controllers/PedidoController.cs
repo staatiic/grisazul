@@ -135,7 +135,6 @@ namespace grisazul.Controllers
 
         // CREAR PEDIDO (guardar en base de datos)
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Crear(ConfirmarPedidoViewModel modelo)
         {
             var usuarioId = ObtenerUsuarioId();
@@ -157,7 +156,7 @@ namespace grisazul.Controllers
 
             if (carrito == null || !carrito.Items.Any())
             {
-                TempData["ErrorCarrito"] = "Tu carrito está vacío.";
+                TempData["ErrorCarrito"] = "Tu carrito esta vacio.";
                 return RedirectToAction("Index", "Carrito");
             }
 
@@ -204,7 +203,7 @@ namespace grisazul.Controllers
 
             if (!direccionesUsuario.Any())
             {
-                TempData["ErrorPerfil"] = "Agrega una dirección antes de confirmar tu pedido.";
+                TempData["ErrorPerfil"] = "Agrega una direccion antes de confirmar tu pedido.";
                 return RedirectToAction("Index", "Perfil");
             }
 
@@ -251,11 +250,14 @@ namespace grisazul.Controllers
                 }).ToList()
             };
 
+            // Actualizar stock de productos
             foreach (var item in carrito.Items)
             {
-                if (item.Producto != null)
+                var producto = await _context.Productos.FindAsync(item.IdProducto);
+                if (producto != null)
                 {
-                    item.Producto.Stock = Math.Max(0, item.Producto.Stock - item.Cantidad);
+                    producto.Stock = Math.Max(0, producto.Stock - item.Cantidad);
+                    _context.Productos.Update(producto);
                 }
             }
 
@@ -293,7 +295,6 @@ namespace grisazul.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         [RequireRole("Administrador")]
         public async Task<IActionResult> ActualizarEstado(int id, string estado, string? estadoPago)
         {
@@ -309,7 +310,7 @@ namespace grisazul.Controllers
 
             if (!new[] { "pendiente", "confirmado", "en proceso", "entregado", "cancelado" }.Contains(estado))
             {
-                TempData["Error"] = "Estado de pedido no válido.";
+                TempData["Error"] = "Estado de pedido no valido.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -360,7 +361,7 @@ namespace grisazul.Controllers
 
             if (!direcciones.Any())
             {
-                TempData["ErrorPerfil"] = "Agrega al menos una dirección para continuar.";
+                TempData["ErrorPerfil"] = "Agrega al menos una direccion para continuar.";
                 return null;
             }
 
@@ -371,7 +372,7 @@ namespace grisazul.Controllers
 
             if (!metodosPago.Any())
             {
-                TempData["ErrorCarrito"] = "No hay métodos de pago activos. Contacta al administrador.";
+                TempData["ErrorCarrito"] = "No hay metodos de pago activos. Contacta al administrador.";
                 return null;
             }
 

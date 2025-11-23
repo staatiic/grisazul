@@ -16,7 +16,7 @@
                     <div class="mb-3">
                         <p class="mb-1 text-muted small">Resumen</p>
                         <ul class="list-unstyled mb-0">
-                            <li><strong>Categoría:</strong> @Model.Categoria?.Nombre ?? "Sin categoría"</li>
+                            <li><strong>Categoría:</strong> @(Model.Categoria?.Nombre ?? "Sin categoría")</li>
                             <li><strong>Precio:</strong> @Model.Precio.ToString("C")</li>
                             <li><strong>Stock:</strong> @Model.Stock</li>
                         </ul>

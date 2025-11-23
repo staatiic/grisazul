@@ -17,7 +17,7 @@
                     <ul class="list-unstyled mt-3 mb-4">
                         <li><strong>Rol:</strong> @Model.Rol</li>
                         <li><strong>Estado:</strong> @(Model.Estado ? "Activo" : "Inactivo")</li>
-                        <li><strong>Teléfono:</strong> @(string.IsNullOrWhiteSpace(Model.Telefono) ? "—" : Model.Telefono)</li>
+                        <li><strong>Telefono:</strong> @(string.IsNullOrWhiteSpace(Model.Telefono) ? "" : Model.Telefono)</li>
                     </ul>
 
                     <form asp-action="Delete" asp-route-id="@Model.Id_Usuario" method="post" class="d-flex justify-content-end gap-2">

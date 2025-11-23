@@ -99,6 +99,12 @@
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="navbarDropdownAdmin">
                                     <li>
+                                        <a class="dropdown-item" asp-controller="Perfil" asp-action="Index">
+                                            <i class="bi bi-person me-2"></i>Mi perfil
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
                                         <a class="dropdown-item" asp-controller="Producto" asp-action="Index">Gestionar productos</a>
                                     </li>
                                     <li>
@@ -120,6 +126,11 @@
                     <ul class="navbar-nav ms-auto">
                         @if (usuarioId != null)
                         {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Perfil" asp-action="Index">
+                                    <i class="bi bi-person me-1"></i>Mi perfil
+                                </a>
+                            </li>
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownPerfil" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="bi bi-person-circle me-1"></i>@usuarioNombre

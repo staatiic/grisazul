@@ -34,7 +34,7 @@
                                 <td>@categoria.IdCategoria</td>
                                 <td>@categoria.Nombre</td>
                                 <td>@categoria.Descripcion</td>
-                                <td>@categoria.CategoriaPadre?.Nombre ?? "—"</td>
+                                <td>@(categoria.CategoriaPadre?.Nombre ?? "")</td>
                                 <td class="text-end">
                                     <div class="btn-group" role="group">
                                         <a asp-action="Details" asp-route-id="@categoria.IdCategoria" class="btn btn-sm btn-outline-secondary">Detalles</a>
